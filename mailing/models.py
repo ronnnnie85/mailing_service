@@ -1,4 +1,3 @@
-from datetime import datetime
 from time import timezone
 
 from django.core.validators import EmailValidator, MinValueValidator
