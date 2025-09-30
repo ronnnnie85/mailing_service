@@ -3,10 +3,14 @@ from time import timezone
 from django.core.validators import EmailValidator, MinValueValidator
 from django.db import models
 
+from config import settings
+
+
 class Recipient(models.Model):
     name = models.CharField(max_length=100, verbose_name="Ф. И. О.")
     email = models.EmailField(max_length=255, unique=True, validators=[EmailValidator()], verbose_name="Email адрес")
     comment = models.TextField(verbose_name="Комментарий", blank=True, null=True)
+    owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, null=True, blank=True, verbose_name="Владелец")
 
     def __str__(self):
         return f"{self.name} ({self.email})"
@@ -22,6 +26,7 @@ class Recipient(models.Model):
 class Message(models.Model):
     body = models.TextField(verbose_name="Тело письма")
     subject = models.CharField(max_length=255, verbose_name="Тема письма", blank=True, null=True)
+    owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, null=True, blank=True, verbose_name="Владелец")
 
     def __str__(self):
         return self.subject
@@ -43,6 +48,7 @@ class MailingMessage(models.Model):
     status = models.CharField(verbose_name="Статус", max_length=20, choices=STATUS_CHOICES, default='created')
     message = models.ForeignKey(Message, on_delete=models.CASCADE, verbose_name="Сообщение")
     recipients = models.ManyToManyField(Recipient, verbose_name="Получатели")
+    owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, null=True, blank=True, verbose_name="Владелец")
 
     def __str__(self):
         return f"Рассылка {self.id} - {self.get_status_display()}"

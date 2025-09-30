@@ -1,6 +1,6 @@
 from django.forms import forms, ModelForm
 
-from mailing.mixins import StyleFormMixin
+from mixins import StyleFormMixin
 from mailing.models import Recipient
 
 
