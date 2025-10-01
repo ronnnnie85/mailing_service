@@ -1,4 +1,4 @@
-from django.contrib.auth.mixins import LoginRequiredMixin
+from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.core.exceptions import PermissionDenied
 from django.forms import BooleanField
 
@@ -36,3 +36,19 @@ class StyleFormMixin:
                 field.widget.attrs.update({'class': 'form-check-input'})
             else:
                 field.widget.attrs.update({'class': 'form-control'})
+
+
+class ManagerRequiredMixin(UserPassesTestMixin):
+
+    def test_func(self):
+        return self.request.user.has_perm(
+            "mailing.view_all_clients"
+        ) or self.request.user.has_perm("mailing.view_all_mailings")
+
+    def handle_no_permission(self):
+        from django.contrib import messages
+
+        messages.error(self.request, "У вас нет прав для выполнения этого действия.")
+        from django.shortcuts import redirect
+
+        return redirect("mailing:index")
