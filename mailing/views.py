@@ -1,5 +1,5 @@
 from django.contrib.auth.mixins import LoginRequiredMixin
-from django.shortcuts import get_object_or_404
+from django.shortcuts import get_object_or_404, render
 from django.urls import reverse_lazy
 from django.views import View
 from django.views.generic import ListView, CreateView, UpdateView, DeleteView, DetailView
@@ -7,6 +7,7 @@ from django.views.generic import ListView, CreateView, UpdateView, DeleteView, D
 from mailing.forms import RecipientForm, MessageForm, MailingForm
 from mixins import OwnerRequiredMixin, OwnerOrManagerMixin
 from mailing.models import MailingMessage, Recipient, Message, MailingAttempt
+from users.models import CustomUser
 
 
 class HomePageView(View):
@@ -178,3 +179,34 @@ class MailingAttemptListView(LoginRequiredMixin, ListView):
         mailing_id = self.kwargs.get("pk")
         context["mailing"] = get_object_or_404(MailingMessage, pk=mailing_id)
         return context
+
+
+class StatisticsView(LoginRequiredMixin, View):
+    def get(self, request):
+        if request.user.has_perm("mailing.view_all_mailings"):
+            # Статистика для менеджера
+            mailings = MailingMessage.objects.all()
+            clients = Recipient.objects.all()
+            attempts = MailingAttempt.objects.all()
+            users = CustomUser.objects.filter(is_staff=False)
+        else:
+            # Статистика для пользователя
+            mailings = MailingMessage.objects.filter(owner=request.user)
+            clients = Recipient.objects.filter(owner=request.user)
+            attempts = MailingAttempt.objects.filter(mailing__owner=request.user)
+            users = CustomUser.objects.none()
+
+        context = {
+            "total_mailings": mailings.count(),
+            "active_mailings": mailings.filter(status="started").count(),
+            "completed_mailings": mailings.filter(status="completed").count(),
+            "total_clients": clients.count(),
+            "successful_attempts": attempts.filter(status="success").count(),
+            "failed_attempts": attempts.filter(status="failed").count(),
+            "total_users": (
+                users.count()
+                if request.user.has_perm("mailing.view_all_mailings")
+                else 0
+            ),
+        }
+        return render(request, "mailing/statistics.html", context)
