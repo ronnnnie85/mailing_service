@@ -184,13 +184,11 @@ class MailingAttemptListView(LoginRequiredMixin, ListView):
 class StatisticsView(LoginRequiredMixin, View):
     def get(self, request):
         if request.user.has_perm("mailing.view_all_mailings"):
-            # Статистика для менеджера
             mailings = MailingMessage.objects.all()
             clients = Recipient.objects.all()
             attempts = MailingAttempt.objects.all()
             users = CustomUser.objects.filter(is_staff=False)
         else:
-            # Статистика для пользователя
             mailings = MailingMessage.objects.filter(owner=request.user)
             clients = Recipient.objects.filter(owner=request.user)
             attempts = MailingAttempt.objects.filter(mailing__owner=request.user)
