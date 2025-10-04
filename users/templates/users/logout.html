@@ -1,0 +1,7 @@
+<!-- logout.html -->
+{% extends 'base.html' %}
+{% block title %}Выход{% endblock %}
+{% block content %}
+  <div class="alert alert-info">Вы вышли из системы.</div>
+  <a class="btn btn-primary" href="{% url 'users:login' %}">Войти снова</a>
+{% endblock %}

@@ -1,10 +1,23 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
-<body>
-
-</body>
-</html>
+<!-- mailing_attempt_list.html -->
+{% extends 'base.html' %}
+{% block title %}Попытки отправки{% endblock %}
+{% block content %}
+  <h1 class="h3 mb-3">Попытки отправки · Рассылка #{{ mailing.pk }}</h1>
+  <div class="table-responsive">
+    <table class="table table-hover align-middle">
+      <thead><tr><th>Время</th><th>Статус</th><th>Получатель</th><th>Ответ сервера</th></tr></thead>
+      <tbody>
+        {% for a in attempts %}
+          <tr>
+            <td>{{ a.attempt_datetime }}</td>
+            <td>{{ a.get_status_display }}</td>
+            <td>{{ a.recipient.email|default:'—' }}</td>
+            <td class="text-muted">{{ a.server_response|default:'—' }}</td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="4" class="text-center text-muted">Пока нет попыток</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

@@ -2,7 +2,7 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 from django.shortcuts import get_object_or_404, render
 from django.urls import reverse_lazy
 from django.views import View
-from django.views.generic import ListView, CreateView, UpdateView, DeleteView, DetailView
+from django.views.generic import ListView, CreateView, UpdateView, DeleteView, DetailView, TemplateView
 
 from mailing.forms import RecipientForm, MessageForm, MailingForm
 from mixins import OwnerRequiredMixin, OwnerOrManagerMixin
@@ -10,7 +10,7 @@ from mailing.models import MailingMessage, Recipient, Message, MailingAttempt
 from users.models import CustomUser
 
 
-class HomePageView(View):
+class HomePageView(TemplateView):
 
     template_name = 'home.html'
 

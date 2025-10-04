@@ -1,10 +1,13 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
-<body>
-
-</body>
-</html>
+<!-- mailing_confirm_delete.html -->
+{% extends 'base.html' %}
+{% block title %}Удалить рассылку{% endblock %}
+{% block content %}
+  <div class="alert alert-warning">
+    <h4 class="alert-heading">Удалить рассылку?</h4>
+    <p>Вы действительно хотите удалить «#{{ object.pk }}»?</p>
+    <form method="post">{% csrf_token %}
+      <button class="btn btn-danger" type="submit">Да, удалить</button>
+      <a class="btn btn-outline-secondary" href="{% url 'mailing:mailing_list' %}">Отмена</a>
+    </form>
+  </div>
+{% endblock %}

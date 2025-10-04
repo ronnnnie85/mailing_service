@@ -19,4 +19,4 @@ class UserLoginForm(StyleFormMixin, AuthenticationForm):
 class UserDetailForm(StyleFormMixin, UserChangeForm):
     class Meta:
         model = CustomUser
-        fields = ['email', 'phone', 'country', 'avatar']
+        fields = ['email', 'phone_number', 'country', 'avatar']

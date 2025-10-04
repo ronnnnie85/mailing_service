@@ -1,10 +1,44 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
-<body>
-
-</body>
-</html>
+{% extends 'base.html' %}
+{% block title %}Главная · Сервис рассылок{% endblock %}
+{% block content %}
+  {% if not user.is_authenticated %}
+    <div class="p-5 mb-4 bg-light rounded-3 border">
+      <div class="container-fluid py-5">
+        <h1 class="display-6 fw-semibold mb-3">Вы на сайте управления рассылками</h1>
+        <p class="col-md-8 fs-5 mb-4">
+          Чтобы управлять рассылками — <a href="{% url 'users:login' %}">авторизуйтесь</a> или
+          <a href="{% url 'users:register' %}">зарегистрируйтесь</a>.
+        </p>
+        <a class="btn btn-primary btn-lg me-2" href="{% url 'users:login' %}">Войти</a>
+        <a class="btn btn-outline-secondary btn-lg" href="{% url 'users:register' %}">Регистрация</a>
+      </div>
+    </div>
+  {% else %}
+  <div class="row g-3">
+    <div class="col-md-4">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <h5 class="card-title">Всего рассылок</h5>
+          <p class="display-6 mb-0">{{ all_count }}</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <h5 class="card-title">Активных</h5>
+          <p class="display-6 mb-0">{{ active_count }}</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <h5 class="card-title">Получателей</h5>
+          <p class="display-6 mb-0">{{ recipient_count }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+{% endblock %}

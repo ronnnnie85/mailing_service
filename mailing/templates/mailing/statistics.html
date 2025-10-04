@@ -1,10 +1,19 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
-<body>
-
-</body>
-</html>
+<!-- statistics.html -->
+{% extends 'base.html' %}
+{% block title %}Статистика{% endblock %}
+{% block content %}
+  <h1 class="h3 mb-3">Статистика</h1>
+  <div class="row g-3 mb-4">
+    <div class="col-sm-6 col-lg-3"><div class="card h-100"><div class="card-body"><div class="text-muted">Всего рассылок</div><div class="display-6">{{ total_mailings }}</div></div></div></div>
+    <div class="col-sm-6 col-lg-3"><div class="card h-100"><div class="card-body"><div class="text-muted">Активные</div><div class="display-6">{{ active_mailings }}</div></div></div></div>
+    <div class="col-sm-6 col-lg-3"><div class="card h-100"><div class="card-body"><div class="text-muted">Завершенные</div><div class="display-6">{{ completed_mailings }}</div></div></div></div>
+    <div class="col-sm-6 col-lg-3"><div class="card h-100"><div class="card-body"><div class="text-muted">Получателей</div><div class="display-6">{{ total_clients }}</div></div></div></div>
+  </div>
+  <div class="row g-3">
+    <div class="col-sm-6 col-lg-3"><div class="card h-100"><div class="card-body"><div class="text-muted">Успешно</div><div class="display-6">{{ successful_attempts }}</div></div></div></div>
+    <div class="col-sm-6 col-lg-3"><div class="card h-100"><div class="card-body"><div class="text-muted">Неуспешно</div><div class="display-6">{{ failed_attempts }}</div></div></div></div>
+    {% if total_users is not None %}
+      <div class="col-sm-6 col-lg-3"><div class="card h-100"><div class="card-body"><div class="text-muted">Пользователей</div><div class="display-6">{{ total_users }}</div></div></div></div>
+    {% endif %}
+  </div>
+{% endblock %}

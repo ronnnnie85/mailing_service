@@ -1,10 +1,17 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
-<body>
-
-</body>
-</html>
+<!-- profile.html -->
+{% extends 'base.html' %}
+{% block title %}Профиль{% endblock %}
+{% block content %}
+  <h1 class="h3 mb-3">Профиль</h1>
+  <div class="card">
+    <div class="card-body">
+      <p class="mb-1"><strong>Email:</strong> {{ user.email }}</p>
+      <p class="mb-1"><strong>Телефон:</strong> {{ user.phone_number|default:'—' }}</p>
+      <p class="mb-1"><strong>Страна:</strong> {{ user.country|default:'—' }}</p>
+      {% if user.avatar %}
+        <img class="img-thumbnail mt-2" style="max-width: 160px;" src="{{ user.avatar.url }}" alt="Аватар">
+      {% endif %}
+      <div class="mt-3"><a class="btn btn-outline-secondary" href="{% url 'users:profile_edit' %}">Редактировать</a></div>
+    </div>
+  </div>
+{% endblock %}

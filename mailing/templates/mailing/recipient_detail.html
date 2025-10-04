@@ -1,10 +1,12 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
-<body>
-
-</body>
-</html>
+<!-- recipient_detail.html -->
+{% extends 'base.html' %}
+{% block title %}{{ recipient.name }}{% endblock %}
+{% block content %}
+  <div class="card">
+    <div class="card-body">
+      <h5 class="card-title mb-3">{{ recipient.name }}</h5>
+      <p class="mb-1"><strong>Email:</strong> {{ recipient.email }}</p>
+      <p class="mb-0 text-muted"><strong>Комментарий:</strong> {{ recipient.comment|default:'—' }}</p>
+    </div>
+  </div>
+{% endblock %}

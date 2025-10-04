@@ -1,4 +1,5 @@
-from django.forms import forms, ModelForm
+from django import forms
+from django.forms import ModelForm
 
 from mixins import StyleFormMixin
 from mailing.models import Recipient, Message, MailingMessage
@@ -22,12 +23,12 @@ class MessageForm(StyleFormMixin, forms.ModelForm):
 class MailingForm(forms.ModelForm):
     class Meta:
         model = MailingMessage
-        fields = ["start_time", "end_time", "message", "clients", "status"]
+        fields = ["start_datetime", "end_datetime", "message", "recipients", "status"]
         widgets = {
-            "start_time": forms.DateTimeInput(
+            "start_datetime": forms.DateTimeInput(
                 attrs={"class": "form-control", "type": "datetime-local"}
             ),
-            "end_time": forms.DateTimeInput(
+            "end_datetime": forms.DateTimeInput(
                 attrs={"class": "form-control", "type": "datetime-local"}
             ),
         }

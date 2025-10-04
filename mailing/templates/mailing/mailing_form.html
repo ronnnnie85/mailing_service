@@ -1,10 +1,14 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
-<body>
-
-</body>
-</html>
+<!-- mailing_form.html -->
+{% extends 'base.html' %}
+{% block title %}Рассылка{% endblock %}
+{% block content %}
+  <h1 class="h3 mb-3">{{ form.instance.pk|yesno:'Изменить рассылку,Новая рассылка' }}</h1>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {{ form.as_p }}
+    <div class="mt-3 д-flex gap-2">
+      <button class="btn btn-primary" type="submit">Сохранить</button>
+      <a class="btn btn-outline-secondary" href="{% url 'mailing:mailing_list' %}">Отмена</a>
+    </div>
+  </form>
+{% endblock %}
