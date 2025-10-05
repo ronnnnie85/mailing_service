@@ -76,7 +76,6 @@ class MailingAttempt(models.Model):
     status = models.CharField(verbose_name="Статус", max_length=20, choices=STATUS_CHOICES)
     server_response = models.TextField(verbose_name="Ответ почтового сервера", blank=True, null=True)
     mailing = models.ForeignKey(MailingMessage, on_delete=models.CASCADE, verbose_name="Рассылка")
-    recipient = models.ForeignKey(Recipient, on_delete=models.CASCADE, verbose_name="Получатель", blank=True, null=True)
 
     def __str__(self):
         return f"Попытка {self.id} - {self.get_status_display()}"
