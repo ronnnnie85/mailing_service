@@ -28,10 +28,10 @@ class Command(BaseCommand):
                 codename="disable_mailing", content_type=content_type_mailing
             ),
             Permission.objects.get(
-                codename="view_user", content_type=content_type_user
+                codename="view_customuser", content_type=content_type_user
             ),
             Permission.objects.get(
-                codename="change_user", content_type=content_type_user
+                codename="change_customuser", content_type=content_type_user
             ),
         ]
 
