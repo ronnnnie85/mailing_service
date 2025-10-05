@@ -3,7 +3,7 @@ import hashlib
 from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.core.mail import send_mail
-from django.shortcuts import get_object_or_404, redirect
+from django.shortcuts import redirect
 from django.urls import reverse_lazy, reverse
 from django.utils.crypto import get_random_string
 from django.views.generic import CreateView, DetailView, UpdateView

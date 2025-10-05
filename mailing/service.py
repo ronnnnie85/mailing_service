@@ -19,7 +19,7 @@ def send_single_email(mailing, recipient):
 
         return {"status": "success", "response": "Сообщение успешно доставлено"}
 
-    except Exception as e:
+    except SMTPException as e:
         error_msg = str(e)
         return {"status": "failed", "response": error_msg}
 

@@ -1,6 +1,6 @@
 from time import timezone
 
-from django.core.validators import EmailValidator, MinValueValidator
+from django.core.validators import EmailValidator
 from django.db import models
 
 from config import settings
