@@ -1,10 +1,12 @@
 from django.contrib.auth.mixins import LoginRequiredMixin
-from django.shortcuts import get_object_or_404, render
+from django.core.checks import messages
+from django.shortcuts import get_object_or_404, render, redirect
 from django.urls import reverse_lazy
 from django.views import View
 from django.views.generic import ListView, CreateView, UpdateView, DeleteView, DetailView, TemplateView
 
 from mailing.forms import RecipientForm, MessageForm, MailingForm
+from mailing.service import send_message
 from mixins import OwnerRequiredMixin, OwnerOrManagerMixin
 from mailing.models import MailingMessage, Recipient, Message, MailingAttempt
 from users.models import CustomUser
@@ -156,6 +158,36 @@ class MailingDeleteView(OwnerOrManagerMixin, DeleteView):
     model = MailingMessage
     template_name = "mailing/mailing_confirm_delete.html"
     success_url = reverse_lazy("mailing:mailing_list")
+
+
+class MailingSendView(LoginRequiredMixin, View):
+    model = MailingMessage
+    template_name = "mailing/mailing_send.html"
+
+    def post(self, request, pk):
+        mailing = get_object_or_404(MailingMessage, pk=pk)
+
+        if request.user != mailing.owner and not request.user.has_perm(
+            "mailing.view_all_mailings"
+        ):
+            messages.error(request, "У вас нет прав для отправки этой рассылки")
+            return redirect("mailing:mailing_list")
+
+        try:
+            result = send_message(mailing)
+            if result["success"] > 0:
+                messages.success(
+                    request,
+                    f"Рассылка отправлена! Успешно: {result['success']}/{result['total']}",
+                )
+            else:
+                messages.error(
+                    request, f"Ошибка отправки: {', '.join(result['errors'])}"
+                )
+        except Exception as e:
+            messages.error(request, f"Ошибка при отправке: {str(e)}")
+
+        return redirect("mailing:mailing_detail", pk=mailing.pk)
 
 
 class MailingAttemptListView(LoginRequiredMixin, ListView):
