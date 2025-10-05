@@ -17,18 +17,18 @@ def send_single_email(mailing, recipient):
             fail_silently=False,
         )
 
-        return {"status": 'success', "response": "Сообщение успешно доставлено"}
+        return {"status": "success", "response": "Сообщение успешно доставлено"}
 
     except Exception as e:
         error_msg = str(e)
-        return {"status": 'failed', "response": error_msg}
+        return {"status": "failed", "response": error_msg}
 
 
 def send_message(mailing):
-    if mailing.status == 'completed':
+    if mailing.status == "completed":
         MailingAttempt.objects.create(
             mailing=mailing.pk,
-            status='failed',
+            status="failed",
             server_response="Рассылка уже завершена",
         )
         return {"success": 0, "total": 0, "errors": ["Рассылка уже завершена"]}
@@ -67,5 +67,3 @@ def send_message(mailing):
     mailing.save()
 
     return {"success": success_count, "total": total, "errors": errors}
-
-

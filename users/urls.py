@@ -1,7 +1,12 @@
 from django.urls import path
 from django.contrib.auth import views as auth_views
 
-from users.views import UserCreateView, email_verification, UserDetailView, UserUpdateView
+from users.views import (
+    UserCreateView,
+    email_verification,
+    UserDetailView,
+    UserUpdateView,
+)
 
 app_name = "users"
 

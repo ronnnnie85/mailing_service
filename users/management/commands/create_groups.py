@@ -6,8 +6,6 @@ from mailing.models import Recipient, MailingMessage
 from users.models import CustomUser
 
 
-
-
 class Command(BaseCommand):
     help = "Create user groups and permissions"
 

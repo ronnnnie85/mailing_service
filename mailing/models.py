@@ -8,9 +8,20 @@ from config import settings
 
 class Recipient(models.Model):
     name = models.CharField(max_length=100, verbose_name="Ф. И. О.")
-    email = models.EmailField(max_length=255, unique=True, validators=[EmailValidator()], verbose_name="Email адрес")
+    email = models.EmailField(
+        max_length=255,
+        unique=True,
+        validators=[EmailValidator()],
+        verbose_name="Email адрес",
+    )
     comment = models.TextField(verbose_name="Комментарий", blank=True, null=True)
-    owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, null=True, blank=True, verbose_name="Владелец")
+    owner = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True,
+        verbose_name="Владелец",
+    )
 
     def __str__(self):
         return f"{self.name} ({self.email})"
@@ -25,8 +36,16 @@ class Recipient(models.Model):
 
 class Message(models.Model):
     body = models.TextField(verbose_name="Тело письма")
-    subject = models.CharField(max_length=255, verbose_name="Тема письма", blank=True, null=True)
-    owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, null=True, blank=True, verbose_name="Владелец")
+    subject = models.CharField(
+        max_length=255, verbose_name="Тема письма", blank=True, null=True
+    )
+    owner = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True,
+        verbose_name="Владелец",
+    )
 
     def __str__(self):
         return self.subject
@@ -38,17 +57,27 @@ class Message(models.Model):
 
 class MailingMessage(models.Model):
     STATUS_CHOICES = [
-        ('completed', 'Завершена'),
-        ('created', 'Создана'),
-        ('started', 'Запущена'),
+        ("completed", "Завершена"),
+        ("created", "Создана"),
+        ("started", "Запущена"),
     ]
 
     start_datetime = models.DateTimeField(verbose_name="Дата и время первой отправки")
     end_datetime = models.DateTimeField(verbose_name="Дата и время окончания отправки")
-    status = models.CharField(verbose_name="Статус", max_length=20, choices=STATUS_CHOICES, default='created')
-    message = models.ForeignKey(Message, on_delete=models.CASCADE, verbose_name="Сообщение")
+    status = models.CharField(
+        verbose_name="Статус", max_length=20, choices=STATUS_CHOICES, default="created"
+    )
+    message = models.ForeignKey(
+        Message, on_delete=models.CASCADE, verbose_name="Сообщение"
+    )
     recipients = models.ManyToManyField(Recipient, verbose_name="Получатели")
-    owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, null=True, blank=True, verbose_name="Владелец")
+    owner = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True,
+        verbose_name="Владелец",
+    )
 
     def __str__(self):
         return f"Рассылка {self.id} - {self.get_status_display()}"
@@ -68,14 +97,22 @@ class MailingMessage(models.Model):
 
 class MailingAttempt(models.Model):
     STATUS_CHOICES = [
-        ('success', 'Успешно'),
-        ('failed', 'Не успешно'),
+        ("success", "Успешно"),
+        ("failed", "Не успешно"),
     ]
 
-    attempt_datetime = models.DateTimeField(verbose_name="Дата и время попытки", auto_now_add=True)
-    status = models.CharField(verbose_name="Статус", max_length=20, choices=STATUS_CHOICES)
-    server_response = models.TextField(verbose_name="Ответ почтового сервера", blank=True, null=True)
-    mailing = models.ForeignKey(MailingMessage, on_delete=models.CASCADE, verbose_name="Рассылка")
+    attempt_datetime = models.DateTimeField(
+        verbose_name="Дата и время попытки", auto_now_add=True
+    )
+    status = models.CharField(
+        verbose_name="Статус", max_length=20, choices=STATUS_CHOICES
+    )
+    server_response = models.TextField(
+        verbose_name="Ответ почтового сервера", blank=True, null=True
+    )
+    mailing = models.ForeignKey(
+        MailingMessage, on_delete=models.CASCADE, verbose_name="Рассылка"
+    )
 
     def __str__(self):
         return f"Попытка {self.id} - {self.get_status_display()}"

@@ -16,7 +16,7 @@ from users.models import CustomUser
 class UserCreateView(CreateView):
     model = CustomUser
     form_class = UserRegisterForm
-    success_url = reverse_lazy('users:login')
+    success_url = reverse_lazy("users:login")
     template_name = "users/register.html"
 
     def form_valid(self, form):
@@ -26,11 +26,13 @@ class UserCreateView(CreateView):
         user.token = hashlib.sha256(token.encode()).hexdigest()
         user.save()
 
-        url = self.request.build_absolute_uri(reverse_lazy("users:verify_email", kwargs={"token": token}))
+        url = self.request.build_absolute_uri(
+            reverse_lazy("users:verify_email", kwargs={"token": token})
+        )
 
         send_mail(
             subject="Подтверждение электронной почты",
-            message=f'Для подтверждения почты перейдите по ссылке {url}',
+            message=f"Для подтверждения почты перейдите по ссылке {url}",
             from_email=settings.EMAIL_HOST_USER,
             recipient_list=[user.email],
         )
@@ -57,7 +59,7 @@ def email_verification(request, token):
     except CustomUser.DoesNotExist:
         messages.error(request, "Неверная или устаревшая ссылка подтверждения.")
 
-    return redirect(reverse('users:login'))
+    return redirect(reverse("users:login"))
 
 
 class UserDetailView(LoginRequiredMixin, DetailView):
@@ -73,7 +75,7 @@ class UserUpdateView(LoginRequiredMixin, UpdateView):
     model = CustomUser
     form_class = UserDetailForm
     template_name = "users/update.html"
-    success_url = reverse_lazy('users:profile')
+    success_url = reverse_lazy("users:profile")
 
     def get_object(self):
         return self.request.user

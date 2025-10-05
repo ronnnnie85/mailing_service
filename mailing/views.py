@@ -3,7 +3,14 @@ from django.core.checks import messages
 from django.shortcuts import get_object_or_404, render, redirect
 from django.urls import reverse_lazy
 from django.views import View
-from django.views.generic import ListView, CreateView, UpdateView, DeleteView, DetailView, TemplateView
+from django.views.generic import (
+    ListView,
+    CreateView,
+    UpdateView,
+    DeleteView,
+    DetailView,
+    TemplateView,
+)
 
 from mailing.forms import RecipientForm, MessageForm, MailingForm
 from mailing.service import send_message
@@ -14,18 +21,17 @@ from users.models import CustomUser
 
 class HomePageView(TemplateView):
 
-    template_name = 'home.html'
-
+    template_name = "home.html"
 
     def get_context_data(self, **kwargs):
         context = {}
         all_count = MailingMessage.objects.all().count()
-        active_count = MailingMessage.objects.filter(status='started').count()
+        active_count = MailingMessage.objects.filter(status="started").count()
         recipient_count = Recipient.objects.all().count()
 
-        context['all_count'] = all_count
-        context['active_count'] = active_count
-        context['recipient_count'] = recipient_count
+        context["all_count"] = all_count
+        context["active_count"] = active_count
+        context["recipient_count"] = recipient_count
 
         return context
 
@@ -204,7 +210,9 @@ class MailingAttemptListView(LoginRequiredMixin, ListView):
         ):
             return MailingAttempt.objects.none()
 
-        return MailingAttempt.objects.filter(mailing=mailing).select_related("recipient")
+        return MailingAttempt.objects.filter(mailing=mailing).select_related(
+            "recipient"
+        )
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)

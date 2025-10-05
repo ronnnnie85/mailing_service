@@ -58,7 +58,7 @@ class MailingMessageAdmin(admin.ModelAdmin):
 
 @admin.register(MailingAttempt)
 class MailingAttemptAdmin(admin.ModelAdmin):
-    list_display = ["mailing","attempt_datetime", "status"]
+    list_display = ["mailing", "attempt_datetime", "status"]
     list_filter = ["status", "attempt_datetime"]
     readonly_fields = ["attempt_datetime", "status", "server_response", "mailing"]
 
@@ -67,4 +67,3 @@ class MailingAttemptAdmin(admin.ModelAdmin):
         if request.user.has_perm("mailing.view_all_mailings"):
             return qs
         return qs.filter(mailing__owner=request.user)
-
