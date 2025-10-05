@@ -137,8 +137,8 @@ MEDIA_ROOT = BASE_DIR / 'media'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-LOGIN_REDIRECT_URL = "/mailing/index/"
-LOGOUT_REDIRECT_URL = "/mailing/index/"
+LOGIN_REDIRECT_URL = "/"
+LOGOUT_REDIRECT_URL = "/"
 LOGIN_URL = "/users/login/"
 
 EMAIL_HOST = 'smtp.yandex.ru'
