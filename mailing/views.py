@@ -2,7 +2,10 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib import messages
 from django.shortcuts import get_object_or_404, render, redirect
 from django.urls import reverse_lazy
+from django.utils.decorators import method_decorator
 from django.views import View
+from django.views.decorators.cache import cache_page
+from django.views.decorators.vary import vary_on_cookie
 from django.views.generic import (
     ListView,
     CreateView,
@@ -19,6 +22,11 @@ from mailing.models import MailingMessage, Recipient, Message, MailingAttempt
 from users.models import CustomUser
 
 
+CACHE_5MIN = 60 * 5
+CACHE_2MIN = 60 * 2
+
+
+@method_decorator(cache_page(CACHE_2MIN), name="dispatch")
 class HomePageView(TemplateView):
 
     template_name = "home.html"
@@ -108,6 +116,7 @@ class MailingListView(OwnerRequiredMixin, ListView):
     context_object_name = "mailing_list"
 
 
+@method_decorator([vary_on_cookie, cache_page(CACHE_2MIN)], name="dispatch")
 class MailingDetailView(OwnerOrManagerMixin, DetailView):
     model = MailingMessage
     template_name = "mailing/mailing_detail.html"
@@ -196,6 +205,7 @@ class MailingSendView(LoginRequiredMixin, View):
         return redirect("mailing:mailing_detail", pk=mailing.pk)
 
 
+@method_decorator([vary_on_cookie, cache_page(CACHE_2MIN)], name="dispatch")
 class MailingAttemptListView(LoginRequiredMixin, ListView):
     model = MailingAttempt
     template_name = "mailing/mailing_attempt_list.html"
@@ -219,6 +229,7 @@ class MailingAttemptListView(LoginRequiredMixin, ListView):
         return context
 
 
+@method_decorator([vary_on_cookie, cache_page(CACHE_2MIN)], name="dispatch")
 class StatisticsView(LoginRequiredMixin, View):
     def get(self, request):
         if request.user.has_perm("mailing.view_all_mailings"):
