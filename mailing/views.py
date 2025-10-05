@@ -1,5 +1,6 @@
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib import messages
+from django.core.cache import cache
 from django.shortcuts import get_object_or_404, render, redirect
 from django.urls import reverse_lazy
 from django.utils.decorators import method_decorator
@@ -33,14 +34,15 @@ class HomePageView(TemplateView):
 
     def get_context_data(self, **kwargs):
         context = {}
-        all_count = MailingMessage.objects.all().count()
-        active_count = MailingMessage.objects.filter(status="started").count()
-        recipient_count = Recipient.objects.all().count()
-
-        context["all_count"] = all_count
-        context["active_count"] = active_count
-        context["recipient_count"] = recipient_count
-
+        key = "home_counters_v1"
+        data = cache.get(key)
+        if not data:
+            all_count = MailingMessage.objects.count()
+            active_count = MailingMessage.objects.filter(status="started").count()
+            recipient_count = Recipient.objects.count()
+            data = (all_count, active_count, recipient_count)
+            cache.set(key, data, 120)
+        context["all_count"], context["active_count"], context["recipient_count"] = data
         return context
 
 
