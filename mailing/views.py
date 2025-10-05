@@ -27,7 +27,6 @@ CACHE_5MIN = 60 * 5
 CACHE_2MIN = 60 * 2
 
 
-@method_decorator(cache_page(CACHE_2MIN), name="dispatch")
 class HomePageView(TemplateView):
 
     template_name = "home.html"
