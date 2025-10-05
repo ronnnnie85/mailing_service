@@ -1,7 +1,8 @@
 from smtplib import SMTPException
-from time import timezone
+
 
 from django.core.mail import send_mail
+from django.utils import timezone
 
 from config import settings
 from mailing.models import MailingAttempt
@@ -27,7 +28,7 @@ def send_single_email(mailing, recipient):
 def send_message(mailing):
     if mailing.status == "completed":
         MailingAttempt.objects.create(
-            mailing=mailing.pk,
+            mailing=mailing,
             status="failed",
             server_response="Рассылка уже завершена",
         )
@@ -51,14 +52,14 @@ def send_message(mailing):
             errors.append(f"{recipient.email}: {result['response']}")
 
     mailing_attempt = MailingAttempt.objects.create(
-        mailing=mailing.pk,
+        mailing=mailing,
         status="success" if success_count > 0 else "failed",
         server_response=f"Завершено: {success_count}/{total} успешно",
     )
 
     mailing_attempt.save()
 
-    if mailing.end_time and mailing.end_time <= timezone.now():
+    if mailing.end_datetime and mailing.end_datetime <= timezone.now():
         mailing.status = "completed"
     elif success_count > 0:
         mailing.status = "started"

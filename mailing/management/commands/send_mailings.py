@@ -54,8 +54,8 @@ class Command(BaseCommand):
             # Отправка всех активных рассылок
             active_mailings = MailingMessage.objects.filter(
                 status="started",
-                start_time__lte=timezone.now(),
-                end_time__gte=timezone.now(),
+                start_datetime__lte=timezone.now(),
+                end_datetime__gte=timezone.now(),
             )
 
             total_sent = 0

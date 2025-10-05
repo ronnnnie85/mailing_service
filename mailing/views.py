@@ -1,5 +1,5 @@
 from django.contrib.auth.mixins import LoginRequiredMixin
-from django.core.checks import messages
+from django.contrib import messages
 from django.shortcuts import get_object_or_404, render, redirect
 from django.urls import reverse_lazy
 from django.views import View
@@ -132,7 +132,7 @@ class MailingCreateView(LoginRequiredMixin, CreateView):
         form = super().get_form(form_class)
 
         if not self.request.user.has_perm("mailing.view_all_recipients"):
-            form.fields["clients"].queryset = Recipient.objects.filter(
+            form.fields["recipients"].queryset = Recipient.objects.filter(
                 owner=self.request.user
             )
             form.fields["message"].queryset = Message.objects.filter(
@@ -151,7 +151,7 @@ class MailingUpdateView(OwnerOrManagerMixin, UpdateView):
         form = super().get_form(form_class)
 
         if not self.request.user.has_perm("mailing.view_all_recipients"):
-            form.fields["clients"].queryset = Recipient.objects.filter(
+            form.fields["recipients"].queryset = Recipient.objects.filter(
                 owner=self.request.user
             )
             form.fields["message"].queryset = Message.objects.filter(
@@ -210,9 +210,7 @@ class MailingAttemptListView(LoginRequiredMixin, ListView):
         ):
             return MailingAttempt.objects.none()
 
-        return MailingAttempt.objects.filter(mailing=mailing).select_related(
-            "recipient"
-        )
+        return MailingAttempt.objects.filter(mailing=mailing).all()
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)

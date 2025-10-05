@@ -22,17 +22,25 @@
               {% endfor %}
             </dd>
           </dl>
-          <div class="mt-3">
+          <div class="mt-3 d-flex flex-wrap gap-2">
             <a class="btn btn-outline-secondary" href="{% url 'mailing:mailing_edit' object.pk %}">Изменить</a>
             <a class="btn btn-outline-danger" href="{% url 'mailing:mailing_delete' object.pk %}">Удалить</a>
+
+            <!-- Новая кнопка "Отправить" -->
+            <form method="post" action="{% url 'mailing:mailing_send' object.pk %}">
+              {% csrf_token %}
+              <button type="submit" class="btn btn-success">Отправить</button>
+            </form>
           </div>
         </div>
       </div>
     </div>
+
     <div class="col-lg-6">
       <div class="card h-100">
         <div class="card-body">
-          <h5 class="card-title d-flex align-items-center justify-content-between">Попытки отправки
+          <h5 class="card-title d-flex align-items-center justify-content-between">
+            Попытки отправки
             <a class="btn btn-sm btn-primary" href="{% url 'mailing:mailing_attempts' object.pk %}">Открыть все</a>
           </h5>
           <ul class="list-group list-group-flush">

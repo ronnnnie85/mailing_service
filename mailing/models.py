@@ -1,4 +1,4 @@
-from time import timezone
+from django.utils import timezone
 
 from django.core.validators import EmailValidator
 from django.db import models
@@ -84,7 +84,7 @@ class MailingMessage(models.Model):
 
     def is_active(self):
         now = timezone.now()
-        return self.status == "started" and self.start_time <= now <= self.end_time
+        return self.status == "started" and self.start_datetime <= now <= self.end_datetime
 
     class Meta:
         verbose_name = "рассылка"
