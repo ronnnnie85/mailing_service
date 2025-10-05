@@ -58,9 +58,9 @@ class MailingMessageAdmin(admin.ModelAdmin):
 
 @admin.register(MailingAttempt)
 class MailingAttemptAdmin(admin.ModelAdmin):
-    list_display = ["mailing", "recipient", "attempt_datetime", "status"]
+    list_display = ["mailing","attempt_datetime", "status"]
     list_filter = ["status", "attempt_datetime"]
-    readonly_fields = ["attempt_datetime", "status", "server_response", "mailing", "recipient"]
+    readonly_fields = ["attempt_datetime", "status", "server_response", "mailing"]
 
     def get_queryset(self, request):
         qs = super().get_queryset(request)
