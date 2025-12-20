@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block title %}Отправить рассылку #{{ mailing.pk }}{% endblock %}
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-lg-8 col-xl-7">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+          <h1 class="h4 mb-3">Подтверждение отправки</h1>
+          <p class="text-muted mb-4">
+            Вы собираетесь отправить рассылку <strong>#{{ mailing.pk }}</strong>.
+            Проверьте детали ниже и подтвердите действие.
+          </p>
+
+          <dl class="row mb-4">
+            <dt class="col-sm-4">Статус</dt>
+            <dd class="col-sm-8"><span class="badge text-bg-secondary">{{ mailing.get_status_display }}</span></dd>
+
+            <dt class="col-sm-4">Период</dt>
+            <dd class="col-sm-8">{{ mailing.start_datetime }} — {{ mailing.end_datetime }}</dd>
+
+            <dt class="col-sm-4">Тема сообщения</dt>
+            <dd class="col-sm-8">{{ mailing.message.subject|default:'(без темы)' }}</dd>
+
+            <dt class="col-sm-4">Получатели</dt>
+            <dd class="col-sm-8">
+              {% with total=mailing.recipients.count %}
+                <span class="badge text-bg-light border">{{ total }}</span>
+                {% if total > 0 %}
+                  <div class="small text-muted mt-2">
+                    {% for r in mailing.recipients.all %}
+                      <span class="badge text-bg-light border me-1 mb-1">{{ r.email }}</span>
+                    {% endfor %}
+                  </div>
+                {% endif %}
+              {% endwith %}
+            </dd>
+          </dl>
+
+          <div class="alert alert-warning d-flex align-items-center" role="alert">
+            <div>
+              Проверьте корректность данных. Действие запустит отправку писем получателям этой рассылки.
+            </div>
+          </div>
+
+          <form method="post" action="{% url 'mailing:mailing_send' mailing.pk %}" class="d-flex gap-2">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-primary">Подтвердить отправку</button>
+            <a href="{% url 'mailing:mailing_detail' mailing.pk %}" class="btn btn-outline-secondary">Отмена</a>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
