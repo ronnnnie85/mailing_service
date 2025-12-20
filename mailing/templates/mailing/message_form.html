@@ -1,0 +1,14 @@
+<!-- message_form.html -->
+{% extends 'base.html' %}
+{% block title %}Сообщение{% endblock %}
+{% block content %}
+  <h1 class="h3 mb-3">{{ form.instance.pk|yesno:'Изменить сообщение,Новое сообщение' }}</h1>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {{ form.as_p }}
+    <div class="mt-3 d-flex gap-2">
+      <button class="btn btn-primary" type="submit">Сохранить</button>
+      <a class="btn btn-outline-secondary" href="{% url 'mailing:message_list' %}">Отмена</a>
+    </div>
+  </form>
+{% endblock %}

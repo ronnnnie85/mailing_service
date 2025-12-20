@@ -1,0 +1,13 @@
+<!-- recipient_confirm_delete.html -->
+{% extends 'base.html' %}
+{% block title %}Удалить получателя{% endblock %}
+{% block content %}
+  <div class="alert alert-warning">
+    <h4 class="alert-heading">Удалить получателя?</h4>
+    <p>Вы действительно хотите удалить «{{ object }}»?</p>
+    <form method="post">{% csrf_token %}
+      <button class="btn btn-danger" type="submit">Да, удалить</button>
+      <a class="btn btn-outline-secondary" href="{% url 'mailing:recipient_list' %}">Отмена</a>
+    </form>
+  </div>
+{% endblock %}
